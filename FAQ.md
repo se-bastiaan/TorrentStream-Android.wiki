@@ -1,10 +1,14 @@
 ## How does it work?
 
-1. Add the torrent file or magnet link to the libtorrent session and select the largest file as only download. Also calculated the amount of pieces that need to be downloaded before the stream is marked as 'ready'.
+1. Add the torrent file or magnet link to the libtorrent session and select the largest file as only download. Also calculated the amount of pieces that need to be downloaded before the stream is marked as 'ready'.<br />
+[TorrentStream.java#L83](https://github.com/se-bastiaan/TorrentStream-Android/blob/develop/library/src/main/java/com/github/se_bastiaan/torrentstream/TorrentStream.java#L83)
 2. Prioritise the first and last pieces of the selected file using the previously calculated amount of pieces.
 This should result in:<br />
-++----------------------++
-3. Once the prioritised pieces are downloaded set the download to sequential. Either using the sequential mode in libtorrent or sequential downloading in TorrentStream depending on the knowledge we have of the pieces.
+++----------------------++<br />
+[Torrent.java#L264](https://github.com/se-bastiaan/TorrentStream-Android/blob/develop/library/src/main/java/com/github/se_bastiaan/torrentstream/Torrent.java#L264)
+3. Once the prioritised pieces are downloaded set the download to sequential. Either using the sequential mode in libtorrent or sequential downloading in TorrentStream depending on the knowledge we have of the pieces.<br />
+[Torrent.java#L457](https://github.com/se-bastiaan/TorrentStream-Android/blob/develop/library/src/main/java/com/github/se_bastiaan/torrentstream/Torrent.java#L457)<br />
+[Torrent.java#L401](https://github.com/se-bastiaan/TorrentStream-Android/blob/develop/library/src/main/java/com/github/se_bastiaan/torrentstream/Torrent.java#L401)
 4. Profit<br />
 +++---------------------++<br />
 ++++--------------------++<br />
